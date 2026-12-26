@@ -1,48 +1,78 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="128" alt="Camkeep icon">
+
 # Camkeep
 
-A desktop app for **CP Plus ezyLiv+ cameras**: watch live, record to your computer, and download recordings from the camera's
-SD card in bulk. Written in Rust.
+**Watch, record and back up your CP Plus ezyLiv+ cameras from your computer.**
 
-> Camkeep is an unofficial project. It is not made, supported or endorsed by CP Plus. Use it only with cameras you own or are allowed to use.
+[![CI](https://github.com/rohit-ludbe/camkeep/actions/workflows/ci.yml/badge.svg)](https://github.com/rohit-ludbe/camkeep/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/rohit-ludbe/camkeep)](https://github.com/rohit-ludbe/camkeep/releases/latest)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+![macOS, Windows, Linux](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-555)
 
-## What it does
+[Download](#download) · [Set up](#set-up) · [Questions](#questions) · [Build it yourself](#build-it-yourself) · [Contribute](CONTRIBUTING.md)
 
-- **Live view** with a standard or best-quality picture.
-- **Recording** to your computer, in a folder for each day.
-- **SD card downloads:** pick a day or several days, select all or only some recordings, and filter by time, length or motion.
-  Recordings you already have are skipped.
-- **Automatic downloads** every hour, every 6 hours or once a day, while Camkeep is open.
-- **One video per day:** joins a day's recordings without losing quality.
-- **Several cameras,** each with its own folder.
+<img src="docs/images/sd-card.png" width="49%" alt="The SD Card page: a day's recordings downloading, with filters and buttons to download all, one day as one video, or several days">
+<img src="docs/images/live.png" width="49%" alt="The Live page: a placeholder for the camera's picture, a record button, and three cameras in the sidebar">
 
-Your computer doesn't have to be on the camera's network, because the connection goes through CP Plus's servers. It uses internet data.
+<sub>Click a picture to see it larger. They are drawings of the app, with invented cameras and recordings.</sub>
 
-## Does it work with my computer and camera?
+</div>
 
-| System | State |
+> [!NOTE]
+> Camkeep is an unofficial project. It is not made, supported or endorsed by CP Plus. Use it only with cameras you own or are allowed
+> to use.
+
+## Why Camkeep
+
+CP Plus's website plays the recordings on your camera's SD card, but we found no way to download them there. Camkeep downloads a whole
+day, or several days, and keeps the recordings on your own computer as ordinary MP4 files.
+
+## Features
+
+| | |
 |---|---|
-| macOS | Used and tested |
-| Windows | The code compiles in a check, but it has never been run |
-| Linux | Not built or run yet. The `Dockerfile` is a starting point |
+| **SD card downloads** | Pick one day or several, select all or some, and filter by time, length or motion. Recordings you already have are skipped |
+| **Automatic downloads** | Every hour, every 6 hours or once a day, while Camkeep is open |
+| **Live view** | Standard or best-quality picture |
+| **Recording** | Straight to your computer, in a folder for each day |
+| **One video per day** | Joins a day's recordings without losing quality |
+| **Several cameras** | Each with its own folder |
+| **Works from anywhere** | Your computer doesn't have to be on the camera's network |
 
-It has been used with one ezyLiv+ camera so far. Other models may behave differently. Reports are welcome, but please leave out your
-camera's details.
+## Download
 
-## Install
+Get the newest version from the **[Releases page](https://github.com/rohit-ludbe/camkeep/releases/latest)**.
 
-There are no ready-made downloads yet, so you build it yourself.
+| System | File | State |
+|---|---|---|
+| macOS, Apple silicon and Intel | `macos-universal.zip` | Used with a real camera on Apple silicon |
+| Windows, 64-bit | `windows-x64.zip` | Built and tested automatically. Nobody has reported using it yet |
+| Linux, 64-bit | `linux-x64.tar.gz` | Built and tested automatically on Ubuntu 24.04. Nobody has reported using it yet |
 
-1. Install [Rust](https://rustup.rs) and ffmpeg:
-   - macOS: `brew install ffmpeg`. Xcode is needed too.
-   - Windows: `winget install ffmpeg`. The Visual Studio C++ build tools are needed too.
-   - Linux: install ffmpeg and the packages listed in the [Dockerfile](Dockerfile).
-2. In this folder, run:
+You also need [ffmpeg](https://ffmpeg.org), which handles the video:
 
 ```sh
-cargo run --release
+brew install ffmpeg        # macOS
+winget install ffmpeg      # Windows
+sudo apt install ffmpeg    # Debian and Ubuntu
 ```
 
-## Add your cameras
+<details>
+<summary><b>The first time you open it</b></summary>
+
+The downloads aren't signed with a paid developer certificate, so your system warns you once.
+
+- **macOS:** move `Camkeep.app` to Applications and open it. When macOS blocks it, go to **System Settings > Privacy & Security** and
+  choose **Open Anyway**.
+- **Windows:** if SmartScreen appears, choose **More info > Run anyway**.
+
+To check that a file is complete, compare it with `SHA256SUMS.txt` on the release page.
+
+</details>
+
+## Set up
 
 1. In Chrome or Edge, sign in at [web.ezyliv.com](https://web.ezyliv.com).
 2. Press F12 (⌥⌘I on a Mac), choose the **Network** tab, then reload the page.
@@ -50,41 +80,98 @@ cargo run --release
 4. Right-click the result and choose **Copy > Copy response**.
 5. In Camkeep, open **Settings** and press **Add Cameras from Clipboard**.
 
-**Never share the copied text.** Anyone who has it can open your cameras. Don't paste it into a chat or a GitHub issue.
+> [!WARNING]
+> Never share the copied text. Anyone who has it can open your cameras. Don't paste it into a chat or a GitHub issue.
 
-## Where things are kept
+## How it works
 
-| What | Where |
-|---|---|
-| Recordings | `Camkeep` in your Movies or Videos folder. You can change it in Settings |
-| Settings | macOS: `~/Library/Application Support/Camkeep`, Windows: `%APPDATA%\Camkeep`, Linux: `~/.config/Camkeep` |
-| Camera details | `private` in the settings folder |
-
-The camera details are stored without encryption. On macOS and Linux, only your user account can read the file, but other programs you
-run can read it too. Camkeep never changes or deletes anything on the SD card.
-
-## Good to know
-
-- The tested camera sends only one SD card recording at a time, so downloads run one after the other.
-- "Motion detected" depends on how the camera marks its recordings, and is a best guess.
-- On a Mac, closing the window keeps downloads and recordings going. Press ⌘Q to quit.
-- Camkeep relies on CP Plus's servers, so a change there can break it.
-
-## Tests
-
-```sh
-cargo test                        # quick tests
-cargo test -- --include-ignored   # also those that need ffmpeg
+```mermaid
+flowchart LR
+    camera[Camera and SD card] <-->|internet| relay[CP Plus's servers]
+    relay <-->|encrypted| camkeep[Camkeep]
+    camkeep --> files[MP4 files on your computer]
 ```
 
-The tests use a simulated camera. One of them also needs [MediaMTX](https://github.com/bluenviron/mediamtx).
+Camkeep connects the way CP Plus's own web player does, then hands the video to ffmpeg. There is no Camkeep account and no Camkeep server.
+
+| What | Where it is kept |
+|---|---|
+| Recordings | `Camkeep` in your Movies or Videos folder. You can change it in Settings |
+| Settings | macOS: `~/Library/Application Support/Camkeep`<br>Windows: `%APPDATA%\Camkeep`<br>Linux: `~/.config/Camkeep` |
+| Camera details | `private` in the settings folder, **not encrypted**. On macOS and Linux only your user account can read it, but other programs you run can too |
+
+## Questions
+
+<details>
+<summary><b>Which cameras work?</b></summary>
+
+It has been used with one ezyLiv+ camera so far. Other ezyLiv+ models may work too. Please
+[tell us](https://github.com/rohit-ludbe/camkeep/issues/new/choose) how it goes with yours.
+
+</details>
+
+<details>
+<summary><b>Why do downloads run one after the other?</b></summary>
+
+The tested camera sends only one SD card recording at a time. In our test it managed about 0.5 MB a second.
+
+</details>
+
+<details>
+<summary><b>Can it damage or empty my SD card?</b></summary>
+
+Camkeep only reads from the card. It has no function to delete recordings or format the card.
+
+</details>
+
+<details>
+<summary><b>Is "Motion detected" always right?</b></summary>
+
+It depends on how the camera marks its recordings, and is a best guess.
+
+</details>
+
+<details>
+<summary><b>Does it keep running when I close the window?</b></summary>
+
+On a Mac, yes: downloads and recordings continue, and live view pauses. Press ⌘Q to quit. On Windows and Linux, closing the window
+quits Camkeep.
+
+</details>
+
+<details>
+<summary><b>It stopped connecting. What now?</b></summary>
+
+Check that the camera is online in the ezyLiv+ app, then add your cameras again in Settings. Camkeep relies on CP Plus's servers, so a
+change there can break it.
+
+</details>
+
+## Build it yourself
+
+You need [Rust](https://rustup.rs) and ffmpeg. On a Mac you also need Xcode, and on Windows the Visual Studio C++ build tools. On Debian
+and Ubuntu, run `./scripts/linux-packages.sh` first.
+
+```sh
+git clone https://github.com/rohit-ludbe/camkeep.git
+cd camkeep
+cargo run --release
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the tests and where to find things in the code.
+
+## Contribute
+
+[Report a problem or suggest something](https://github.com/rohit-ludbe/camkeep/issues/new/choose), or open a pull request. Reports from
+Windows, Linux and other camera models help most.
 
 ## Thanks
 
-The camera protocol was worked out by these projects:
-[hiseeu-c90-unchained](https://github.com/levvy0g/hiseeu-c90-unchained) and
-[eseecloud-hass-integration](https://github.com/MLA-FR/eseecloud-hass-integration). Their licences, and those of the fonts, are in [NOTICE](NOTICE).
+- [hiseeu-c90-unchained](https://github.com/levvy0g/hiseeu-c90-unchained) and
+  [eseecloud-hass-integration](https://github.com/MLA-FR/eseecloud-hass-integration) worked out the camera protocol
+- [GPUI](https://www.gpui.rs) draws the window, and [ffmpeg](https://ffmpeg.org) handles the video
+- [Lucide](https://lucide.dev), [Geist](https://github.com/vercel/geist-font) and IBM Plex are the icons and fonts
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The licences of the projects above are in [NOTICE](NOTICE).

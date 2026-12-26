@@ -43,6 +43,9 @@ windows-sys = { version = "0.61", features = [
     "Win32_System_Threading",
 ] }
 
+[build-dependencies]
+embed-resource = "3" # the icon of the Windows program
+
 # Unoptimized, turning each camera picture into pixels is too slow for smooth video.
 [profile.dev]
 opt-level = 1

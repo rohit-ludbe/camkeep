@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3b52"/><stop offset="1" stop-color="#141a27"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dfe9"/></linearGradient>
+<radialGradient id="lens" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#7fb8ff"/><stop offset=".45" stop-color="#2467d6"/><stop offset="1" stop-color="#0c1f4a"/></radialGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+<circle cx="512" cy="430" r="232" fill="url(#body)"/>
+<circle cx="512" cy="430" r="150" fill="#1a2233"/>
+<circle cx="512" cy="430" r="118" fill="url(#lens)"/>
+<circle cx="470" cy="386" r="30" fill="#fff" opacity=".85"/>
+<circle cx="512" cy="236" r="15" fill="#ff5a4f"/>
+<path d="M300 660 V750 Q300 806 356 806 H668 Q724 806 724 750 V660" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<path d="M512 690 V730" stroke="#5aa2ff" stroke-width="46" stroke-linecap="round"/>
+</svg>

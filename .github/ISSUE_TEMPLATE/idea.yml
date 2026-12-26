@@ -1,0 +1,11 @@
+name: Suggest something
+description: An idea, or how Camkeep works with your camera or system
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, or what did you find?
+      description: Issues are public. Don't post your camera's details.
+    validations:
+      required: true
