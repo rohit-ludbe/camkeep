@@ -13,9 +13,10 @@
 
 [Download](#download) · [Set up](#set-up) · [Questions](#questions) · [Build it yourself](#build-it-yourself) · [Contribute](CONTRIBUTING.md)
 
-<img src="docs/images/live.jpg" width="800" alt="Live view of a camera, with a record button and three cameras in the sidebar">
+<img src="docs/images/sd-card.png" width="49%" alt="The SD Card page: a day's recordings downloading, with filters and buttons to download all, one day as one video, or several days">
+<img src="docs/images/live.png" width="49%" alt="The Live page: a placeholder for the camera's picture, a record button, and three cameras in the sidebar">
 
-<sub>The pictures on this page use invented cameras and recordings.</sub>
+<sub>Click a picture to see it larger. They are drawings of the app, with invented cameras and recordings.</sub>
 
 </div>
 
@@ -39,13 +40,6 @@ day, or several days, and keeps the recordings on your own computer as ordinary 
 | **One video per day** | Joins a day's recordings without losing quality |
 | **Several cameras** | Each with its own folder |
 | **Works from anywhere** | Your computer doesn't have to be on the camera's network |
-
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/sd-card-dark.png">
-  <img src="docs/images/sd-card-light.png" width="800" alt="The SD Card page: a day's recordings, with filters and buttons to download all, one day as one video, or several days">
-</picture>
-</div>
 
 ## Download
 
