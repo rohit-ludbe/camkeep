@@ -1,0 +1,20 @@
+/target
+*.har
+.DS_Store
+.agent
+CLAUDE.md
+
+# Recordings, logs and anything that can hold secrets
+*.mp4
+*.ts
+*.log
+*.pem
+*.key
+.env*
+
+# Left by systems, editors and tools
+._*
+Thumbs.db
+.idea/
+.vscode/
+.claude/

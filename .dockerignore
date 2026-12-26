@@ -1,0 +1,11 @@
+target
+.git
+.agent
+.claude
+CLAUDE.md
+.env*
+*.har
+*.log
+*.mp4
+.DS_Store
+._*

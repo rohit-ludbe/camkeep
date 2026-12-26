@@ -1,0 +1,55 @@
+[package]
+name = "camkeep"
+version = "0.1.0"
+edition = "2021"
+description = "A native app for macOS, Windows and Linux for CP Plus ezyLiv+ cameras: live view, recording and bulk SD card download."
+license = "MIT"
+publish = false
+
+[dependencies]
+aes = "0.8"
+anyhow = "1"
+async-channel = "2"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+gpui = "0.3"
+gpui-component = "1.1"
+gpui-kit-assets = "1.1"
+gpui_platform = { version = "0.3", features = ["font-kit", "wayland", "x11"] }
+jiff = "1" # the dates of the calendar control
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+md-5 = "0.10"
+native-tls = "0.2"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSObject", "NSProcessInfo", "NSString"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_JobObjects",
+    "Win32_System_Power",
+    "Win32_System_Threading",
+] }
+
+# Unoptimized, turning each camera picture into pixels is too slow for smooth video.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+strip = true
+lto = "thin"
